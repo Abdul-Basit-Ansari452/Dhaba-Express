@@ -1,0 +1,25 @@
+<article class="dish-card">
+  <div class="dish-image-wrap">
+    {% if dish.name in menu_photos %}
+      <picture>
+        <source srcset="{{ url_for('static', path='/images/dish-' ~ dish.name ~ '-small.webp') }} 360w, {{ url_for('static', path='/images/dish-' ~ dish.name ~ '.webp') }} 720w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" type="image/webp">
+        <img src="{{ url_for('static', path='/images/dish-' ~ dish.name ~ '.webp') }}" alt="{{ dish.name|capitalize }} served at a table" width="720" height="540" loading="lazy" decoding="async">
+      </picture>
+    {% else %}
+      <div class="dish-image-fallback" aria-hidden="true"><span>Dhaba Express</span></div>
+    {% endif %}
+  </div>
+  <div class="dish-card-body">
+    {% if card_heading_level == 2 %}<h2>{{ dish.name|capitalize }}</h2>{% else %}<h3>{{ dish.name|capitalize }}</h3>{% endif %}
+    <p class="dish-price">Rs {{ dish.price }}</p>
+    {% if current_user and card_heading_level == 2 %}
+      <form action="{{ url_for('place_order') }}" method="post" class="dish-order-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="dish" value="{{ dish.name }}">
+        <label for="quantity-{{ card_id }}">Quantity</label>
+        <input id="quantity-{{ card_id }}" name="quantity" type="number" min="1" max="20" value="1" required inputmode="numeric">
+        <button class="button button-dark" type="submit">Place order</button>
+      </form>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,32 @@
+[project]
+name = "dhaba-express"
+version = "0.1.0"
+description = "Order system for a small restaurant"
+requires-python = ">=3.11"
+dependencies = [
+    "argon2-cffi",
+    "fastapi",
+    "httpx2",
+    "jinja2",
+    "python-dotenv",
+    "python-multipart",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "httpx",
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+extend-exclude = [".review-tmp"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_1_database.py" = ["SIM117"]

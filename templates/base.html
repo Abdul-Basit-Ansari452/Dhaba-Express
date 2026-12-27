@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#182820">
+    <meta name="description" content="Dhaba Express — authentic flavours, express experience. Explore the current menu.">
+    <title>{% block title %}Dhaba Express{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/site.css') }}">
+    <script src="{{ url_for('static', path='/site.js') }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="Dhaba Express home">
+          <span class="brand-mark" aria-hidden="true">DE</span>
+          <span class="brand-name">Dhaba <em>Express</em></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="{{ url_for('home') }}" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Home</a>
+          <a href="{{ url_for('menu') }}" {% if request.url.path == '/menu' %}aria-current="page"{% endif %}>Menu</a>
+          {% if current_user %}
+            <a href="{{ url_for('own_orders') }}" {% if request.url.path == '/orders' %}aria-current="page"{% endif %}>My orders</a>
+            <a href="{{ url_for('kitchen_page') }}" {% if request.url.path == '/kitchen' %}aria-current="page"{% endif %}>Kitchen</a>
+            <a href="{{ url_for('report_page') }}" {% if request.url.path == '/report' %}aria-current="page"{% endif %}>Report</a>
+          {% else %}
+            <a href="{{ url_for('login_page') }}" {% if request.url.path == '/login' %}aria-current="page"{% endif %}>Log in</a>
+            <a href="{{ url_for('register_page') }}" {% if request.url.path == '/register' %}aria-current="page"{% endif %}>Register</a>
+          {% endif %}
+        </nav>
+        {% if current_user %}
+          <form action="{{ url_for('logout') }}" method="post" class="logout-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="header-link">Log out</button>
+          </form>
+        {% else %}
+          <a class="header-link" href="{{ url_for('menu') }}">Explore menu <span aria-hidden="true">↗</span></a>
+        {% endif %}
+        <details class="mobile-nav">
+          <summary aria-label="Navigation">Menu <img src="{{ url_for('static', path='/icons/menu.svg') }}" width="20" height="20" alt="" aria-hidden="true"></summary>
+          <nav aria-label="Mobile navigation">
+            <a href="{{ url_for('home') }}" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Home</a>
+            <a href="{{ url_for('menu') }}" {% if request.url.path == '/menu' %}aria-current="page"{% endif %}>View menu</a>
+            {% if current_user %}
+              <a href="{{ url_for('own_orders') }}">My orders</a>
+              <a href="{{ url_for('kitchen_page') }}">Kitchen</a>
+              <a href="{{ url_for('report_page') }}">Report</a>
+              <form action="{{ url_for('logout') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit">Log out</button>
+              </form>
+            {% else %}
+              <a href="{{ url_for('login_page') }}">Log in</a>
+              <a href="{{ url_for('register_page') }}">Register</a>
+            {% endif %}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div>
+          <a class="footer-brand" href="{{ url_for('home') }}">Dhaba Express</a>
+          <p>Authentic Flavours. Express Experience.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="{{ url_for('home') }}">Home</a>
+          <a href="{{ url_for('menu') }}">Menu</a>
+          {% if current_user %}<a href="{{ url_for('own_orders') }}">My orders</a>{% endif %}
+        </nav>
+      </div>
+      <div class="shell footer-note">Food imagery is illustrative. Menu names and prices are shown from the current menu.</div>
+    </footer>
+  </body>
+</html>

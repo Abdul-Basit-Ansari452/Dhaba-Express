@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My orders — Dhaba Express{% endblock %}
+{% block content %}
+<section class="shell inner-page" aria-labelledby="orders-title">
+  <p class="eyebrow">Your order history</p>
+  <h1 id="orders-title">My orders<span class="title-dot">.</span></h1>
+  <p>Orders for {{ current_user.username }}.</p>
+  {% if orders %}
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Orders belonging to {{ current_user.username }}</caption>
+        <thead><tr><th scope="col">Order</th><th scope="col">Dish</th><th scope="col">Quantity</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {% for order in orders %}
+          <tr><th scope="row">#{{ order.id }}</th><td>{{ order.dish|capitalize }}</td><td>{{ order.quantity }}</td><td>Rs {{ order.total }}</td><td><span class="status status-{{ order.status }}">{{ order.status|capitalize }}</span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-state">No orders yet. <a class="text-link" href="{{ url_for('menu') }}">View menu</a>.</p>
+  {% endif %}
+  <p><a class="button button-dark" href="{{ url_for('menu') }}">View menu</a></p>
+</section>
+{% endblock %}

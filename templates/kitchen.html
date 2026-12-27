@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Kitchen — Dhaba Express{% endblock %}
+{% block content %}
+<section class="shell inner-page" aria-labelledby="kitchen-title">
+  <p class="eyebrow">Order operations</p>
+  <h1 id="kitchen-title">Kitchen<span class="title-dot">.</span></h1>
+  <p>Process all waiting orders. Payment is simulated; no real charge is made.</p>
+  <form action="{{ url_for('process_kitchen') }}" method="post" class="action-form" data-pending-label="Processing orders…">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="button button-dark">Process waiting orders</button>
+  </form>
+  {% if processed %}
+    {% if completed %}
+      <p class="notice notice-success" role="status">Kitchen processing finished. Estimated delivery time: {{ minutes }} minutes.</p>
+      <div class="table-wrap"><table>
+        <caption>Orders processed in this run</caption>
+        <thead><tr><th scope="col">Order</th><th scope="col">Dish</th><th scope="col">Status</th></tr></thead>
+        <tbody>{% for order in completed %}<tr><th scope="row">#{{ order.id }}</th><td>{{ order.dish|capitalize }}</td><td><span class="status status-{{ order.status }}">{{ order.status|capitalize }}</span></td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% else %}
+      <p class="empty-state" role="status">No waiting orders.</p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

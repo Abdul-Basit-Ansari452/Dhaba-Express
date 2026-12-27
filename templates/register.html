@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Register — Dhaba Express{% endblock %}
+{% block content %}
+<section class="shell inner-page" aria-labelledby="register-title">
+  <p class="eyebrow">Your account</p>
+  <h1 id="register-title">Create an account<span class="title-dot">.</span></h1>
+  <p>Register to place an order and view your own orders.</p>
+  <form action="{{ url_for('register') }}" method="post" class="form-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if error %}<p class="notice notice-error" role="alert" id="form-error">{{ error }}</p>{% endif %}
+    <label for="register-username">Username</label>
+    <input id="register-username" name="username" autocomplete="username" value="{{ username or '' }}" required {% if error %}aria-describedby="form-error"{% endif %}>
+    <label for="register-password">Password</label>
+    <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-help{% if error %} form-error{% endif %}">
+    <p id="password-help" class="field-help">Use at least 8 characters.</p>
+    <button type="submit" class="button button-dark">Create account</button>
+  </form>
+  <p>Already registered? <a class="text-link" href="{{ url_for('login_page') }}">Log in</a>.</p>
+</section>
+{% endblock %}

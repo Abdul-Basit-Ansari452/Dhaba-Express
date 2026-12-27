@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sales report — Dhaba Express{% endblock %}
+{% block content %}
+<section class="shell inner-page" aria-labelledby="report-title">
+  <p class="eyebrow">Actual order data</p>
+  <h1 id="report-title">Sales report<span class="title-dot">.</span></h1>
+  <p>Revenue includes delivered orders only. Order counts include every saved status.</p>
+  <form action="{{ url_for('generate_report') }}" method="post" class="action-form" data-pending-label="Generating report…">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="button button-dark">Generate and save JSON report</button>
+  </form>
+  {% if saved %}<p class="notice notice-success" role="status">The current report was saved as JSON.</p>{% endif %}
+  <div class="report-grid" aria-label="Sales summary">
+    <div class="report-metric"><span>Total orders</span><strong>{{ summary.orders }}</strong></div>
+    <div class="report-metric"><span>Delivered revenue</span><strong>Rs {{ summary.revenue }}</strong></div>
+    <div class="report-metric"><span>Best seller</span><strong>{{ summary.best_seller|capitalize if summary.best_seller else 'No delivered sales yet' }}</strong></div>
+  </div>
+  <h2>Orders by status</h2>
+  {% if summary.by_status %}
+    <div class="table-wrap"><table>
+      <caption class="visually-hidden">All order statuses</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Orders</th></tr></thead>
+      <tbody>{% for status, count in summary.by_status.items() %}<tr><th scope="row">{{ status|capitalize }}</th><td>{{ count }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  {% else %}<p class="empty-state">No orders yet.</p>{% endif %}
+</section>
+{% endblock %}

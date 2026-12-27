@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Dhaba Express{% endblock %}
+{% block content %}
+  <section class="page-hero shell error-page" aria-labelledby="error-title">
+    <p class="eyebrow">Page not found</p>
+    <h1 id="error-title">We couldn’t find that page<span class="title-dot">.</span></h1>
+    <p>The page may have moved or the address may be incorrect.</p>
+    <a class="button button-dark" href="{{ url_for('home') }}">Go to home <span aria-hidden="true">↗</span></a>
+  </section>
+{% endblock %}

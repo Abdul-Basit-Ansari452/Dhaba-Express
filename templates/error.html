@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong — Dhaba Express{% endblock %}
+{% block content %}
+<section class="shell inner-page" aria-labelledby="error-title">
+  <h1 id="error-title">Something went wrong.</h1>
+  <p>Please try again later. No order or report result is shown until the action succeeds.</p>
+  <a class="button button-dark" href="{{ url_for('home') }}">Go to home</a>
+</section>
+{% endblock %}

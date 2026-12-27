@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.review-tmp/
+.coverage
+htmlcov/
+.env
+*.db
+*.log
+report.json
